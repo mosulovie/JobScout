@@ -1,0 +1,13 @@
+JobScout RC6 | SPDX-License-Identifier: MIT
+Copyright (c) 2026 JobScout contributors
+
+The installer and stdio adapter adapt the MIT-marked install.py and
+jobscout/mcp.py from RC3. Their original attribution and MIT terms are
+retained in LICENSE. RC6 continues the MIT-licensed RC4 manual workflow. No other pre-RC4 application code is included.
+The license applies only to rights held by contributors in these materials.
+No rights in recruitment listings, platform data or trademarks are granted.
+
+No third-party runtime distributions are required. Python, pip and the
+setuptools build backend are separately supplied tools. The source archive
+includes the upstream MIT notice for the tested setuptools 84.2.1 backend
+in BUILD-LICENSE.txt. No backend code is redistributed.

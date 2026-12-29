@@ -1,0 +1,46 @@
+name: installed-package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ${{ matrix.system }}
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: ubuntu-latest
+            runtime: '3.11.5'
+            image: python:3.11.5-bookworm
+          - system: windows-latest
+            runtime: '3.11.5'
+          - system: ubuntu-latest
+            runtime: '3.14'
+          - system: windows-latest
+            runtime: '3.14'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: ${{ !matrix.image }}
+        with:
+          python-version: ${{ matrix.runtime }}
+      - name: Check exact minimum interpreter
+        if: matrix.runtime == '3.11.5'
+        run: python -c "import sys; assert sys.version_info[:3] == (3, 11, 5)"
+      - name: Build the wheel
+        run: python -m pip wheel --no-deps --wheel-dir dist .
+      - name: Install only the built wheel into a fresh environment
+        run: python install.py .ci-env --wheelhouse dist
+      - name: Test installed entry points on Windows
+        if: runner.os == 'Windows'
+        run: |
+          .\.ci-env\Scripts\jobscout-agent.exe hosts
+          .\.ci-env\Scripts\python.exe -I -m unittest discover -s tests -v
+      - name: Test installed entry points on Linux
+        if: runner.os == 'Linux'
+        run: |
+          .ci-env/bin/jobscout-agent hosts
+          .ci-env/bin/python -I -m unittest discover -s tests -v

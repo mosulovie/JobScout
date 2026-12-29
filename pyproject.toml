@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobscout-agent-candidate"
+version = "0.1.0rc6"
+description = "Private job notes, evidence review and unsent drafts"
+requires-python = ">=3.11.5"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.txt"]
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+jobscout-agent = "scout4.console:main"
+jobscout-mcp = "scout4.bridge:main"
+
+[tool.setuptools]
+packages = ["scout4"]
+
+[tool.setuptools.package-data]
+scout4 = ["HOSTS.md"]
